@@ -322,7 +322,9 @@ window.MUSEO = {
     { quien: 'Francisco I. Madero', autor: 'Instituto Nacional de Antropología e Historia (INAH), Mediateca', fuente: 'mediateca.inah.gob.mx', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Francisco_I._Madero,_retrato.png' },
     { quien: 'Emiliano Zapata', autor: 'Autor desconocido', fuente: 'Obra derivada de «116.- MIX-3.2.56.0001 - Emiliano Zapata.tif»', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Emiliano_Zapata.jpg' },
     { quien: 'Francisco Villa', autor: 'Autor desconocido', fuente: 'The World\'s Work (1914)', licencia: 'Dominio público', url: 'https://commons.wikimedia.org/wiki/File:Portrait_of_%22Pancho%22_Villa.jpg' },
-    { quien: 'Venustiano Carranza', autor: 'Harris & Ewing', fuente: 'The World\'s Work (1915)', licencia: 'Dominio público', url: 'https://commons.wikimedia.org/wiki/File:Portrait_of_Venustiano_Carranza.jpg' }
+    { quien: 'Venustiano Carranza', autor: 'Harris & Ewing', fuente: 'The World\'s Work (1915)', licencia: 'Dominio público', url: 'https://commons.wikimedia.org/wiki/File:Portrait_of_Venustiano_Carranza.jpg' },
+    // PENDIENTE: anotar de dónde salió esta foto (autor, archivo y licencia).
+    { quien: 'Plutarco Elías Calles', autor: 'Autor desconocido', fuente: 'Retrato de época (fuente por confirmar)', licencia: 'Por confirmar', url: '' }
   ],
 
   /* ---------- Fuentes consultadas (formato APA 7) ----------

@@ -7,7 +7,7 @@
    - Imágenes y tipografías: usa la copia guardada (cargan más rápido).
    Si agregas archivos nuevos, súmalos a la lista ARCHIVOS y cambia VERSION.
    ===================================================================== */
-const VERSION = 'museo1910-v4';
+const VERSION = 'museo1910-v5';
 // Solo se tocan copias cuyo nombre empiece con "museo" (en github.io el dominio
 // lo comparten otras páginas, y sus copias no se deben borrar).
 const ES_DEL_MUSEO = (k) => k.startsWith('museo');
@@ -16,7 +16,7 @@ const ARCHIVOS = [
   'imagenes/logo-museo.png', 'imagenes/mateo.png', 'imagenes/lupita.png', 'imagenes/mapa-mexico.webp',
   'Personajes históricos/Porfirio Díaz.jpg', 'Personajes históricos/Francisco I. Madero.jpg',
   'Personajes históricos/Emiliano Zapata.jpg', 'Personajes históricos/Francisco Villa.jpg',
-  'Personajes históricos/Venustiano Carranza.jpg'
+  'Personajes históricos/Venustiano Carranza.jpg', 'Personajes históricos/Plutarco Elías Calles.jpg'
 ];
 
 self.addEventListener('install', (e) => {
