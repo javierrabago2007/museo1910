@@ -149,14 +149,42 @@ window.MUSEO = {
   /* Puntos del mapa (imagenes/mapa-mexico.webp, 1604 × 981 píxeles).
      x, y = posición en píxeles sobre la imagen: x crece hacia la derecha, y hacia abajo. */
   mapa: [
-    { x: 445, y: 140, lugar: 'Agua Prieta, Sonora', que: 'Movimiento de Agua Prieta (1920)' },
-    { x: 580, y: 315, lugar: 'Chihuahua', que: 'Francisco Villa y la División del Norte' },
-    { x: 725, y: 372, lugar: 'Cuatro Ciénegas, Coahuila', que: 'Lugar de nacimiento de Venustiano Carranza' },
-    { x: 742, y: 428, lugar: 'Parras, Coahuila', que: 'Lugar de nacimiento de Francisco I. Madero' },
-    { x: 770, y: 592, lugar: 'San Luis Potosí', que: 'El Plan de San Luis lleva el nombre de esta ciudad' },
-    { x: 838, y: 655, lugar: 'Querétaro', que: 'Promulgación de la Constitución (1917)' },
-    { x: 872, y: 722, lugar: 'Ciudad de México', que: 'Sede del gobierno de Porfirio Díaz' },
-    { x: 905, y: 768, lugar: 'Morelos', que: 'Emiliano Zapata y el Ejército Libertador del Sur' }
+    /* Cada punto: posición en la imagen (x, y), lugar, resumen corto (que),
+       síntesis que aparece al pasar el cursor o tocar el punto, y el personaje
+       principal (quien = id de su foto; rol = cómo participó).
+       Datos tomados de las fuentes de «fuentes» (ver «fuente»). */
+    { x: 445, y: 140, lugar: 'Agua Prieta, Sonora', que: 'Movimiento de Agua Prieta (1920)', anio: '1920',
+      quien: 'calles', nombre: 'Plutarco Elías Calles', rol: 'Firmó el Plan de Agua Prieta',
+      sintesis: 'El 23 de abril de 1920, en esta ciudad fronteriza de Sonora, un grupo de revolucionarios sonorenses —Plutarco Elías Calles, Adolfo de la Huerta y Álvaro Obregón— proclamó el Plan de Agua Prieta, con el que desconocieron al presidente Venustiano Carranza. Carranza perdió el poder y murió ese mismo año.',
+      fuente: 'scjn-aguaprieta' },
+    { x: 580, y: 315, lugar: 'Chihuahua', que: 'Francisco Villa y la División del Norte', anio: '1910 – 1914',
+      quien: 'villa', nombre: 'Francisco Villa', rol: 'Jefe de la División del Norte',
+      sintesis: 'En 1910 Francisco Villa se unió al movimiento de Madero. En mayo de 1911, sus tropas y las de Pascual Orozco vencieron al ejército porfirista en Ciudad Juárez, lo que llevó a la renuncia de Porfirio Díaz. Después, con la División del Norte, luchó contra Victoriano Huerta y tomó Zacatecas el 23 de junio de 1914.',
+      fuente: 'cndh-villa' },
+    { x: 725, y: 372, lugar: 'Cuatro Ciénegas, Coahuila', que: 'Lugar de nacimiento de Venustiano Carranza', anio: '1859',
+      quien: 'carranza', nombre: 'Venustiano Carranza', rol: 'Primer Jefe del Ejército Constitucionalista',
+      sintesis: 'Venustiano Carranza nació aquí el 29 de diciembre de 1859. Fue gobernador de Coahuila. Cuando Victoriano Huerta tomó el poder y asesinaron a Madero, Carranza proclamó el Plan de Guadalupe (26 de marzo de 1913) y encabezó al Ejército Constitucionalista.',
+      fuente: 'cndh-carranza' },
+    { x: 742, y: 428, lugar: 'Parras, Coahuila', que: 'Lugar de nacimiento de Francisco I. Madero', anio: '1873',
+      quien: 'madero', nombre: 'Francisco I. Madero', rol: 'Iniciador de la Revolución',
+      sintesis: 'Francisco I. Madero nació el 30 de octubre de 1873 en la hacienda El Rosario, en Parras. En 1908 escribió el libro «La sucesión presidencial en 1910» y se convirtió en el candidato que se opuso a la reelección de Porfirio Díaz, con el lema «Sufragio efectivo. No reelección».',
+      fuente: 'cndh-madero' },
+    { x: 770, y: 592, lugar: 'San Luis Potosí', que: 'El Plan de San Luis lleva el nombre de esta ciudad', anio: '1910',
+      quien: 'madero', nombre: 'Francisco I. Madero', rol: 'Autor del Plan de San Luis',
+      sintesis: 'En 1910 Madero fue detenido y luego liberado con la condición de quedarse en San Luis Potosí. Escapó a San Antonio, Texas, y desde ahí publicó el Plan de San Luis (fechado el 5 de octubre de 1910), que llamó al pueblo a levantarse en armas el 20 de noviembre.',
+      fuente: 'cndh-sanluis' },
+    { x: 838, y: 655, lugar: 'Querétaro', que: 'Promulgación de la Constitución (1917)', anio: '1916 – 1917',
+      quien: 'carranza', nombre: 'Venustiano Carranza', rol: 'Promulgó la Constitución de 1917',
+      sintesis: 'Carranza convocó al Congreso Constituyente, que se reunió en Querétaro desde el 1 de diciembre de 1916. Ahí se redactó la nueva Constitución, que Carranza promulgó el 5 de febrero de 1917. Fue la primera en incluir derechos sociales: educación (art. 3.º), tierra (art. 27) y trabajo (art. 123).',
+      fuente: 'cndh-constitucion' },
+    { x: 872, y: 722, lugar: 'Ciudad de México', que: 'Sede del gobierno de Porfirio Díaz', anio: '1876 – 1911',
+      quien: 'diaz', nombre: 'Porfirio Díaz', rol: 'Presidente durante más de 30 años',
+      sintesis: 'Desde la capital, Porfirio Díaz gobernó México más de 30 años (de 1876 a 1880 y de nuevo de 1884 a 1911) y se reeligió varias veces. Una pequeña élite se enriqueció, mientras la mayoría de la población vivía en la pobreza y sin libertades democráticas. Renunció el 25 de mayo de 1911 y se fue a vivir a París.',
+      fuente: 'cndh-20nov' },
+    { x: 905, y: 768, lugar: 'Morelos', que: 'Emiliano Zapata y el Ejército Libertador del Sur', anio: '1911 – 1919',
+      quien: 'zapata', nombre: 'Emiliano Zapata', rol: 'Líder del Ejército Libertador del Sur',
+      sintesis: 'Emiliano Zapata nació en Anenecuilco, Morelos, en 1879. Encabezó a los campesinos que exigían que les devolvieran sus tierras, con la consigna «Tierra y Libertad». En 1911 proclamó el Plan de Ayala. Murió en una emboscada en la Hacienda de Chinameca, Morelos, el 10 de abril de 1919.',
+      fuente: 'cndh-zapata' }
   ],
 
   /* ---------- SALA 4: Documentos ---------- */

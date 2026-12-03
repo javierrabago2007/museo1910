@@ -538,10 +538,13 @@
       + guia('villa', D.personajes.villa.dialogo)
       + fichas
       + `<section class="tarjeta aparecer"><h2>🗺️ ¿Dónde ocurrió?</h2>
-        <div class="mapa-caja"><div>${R.mapa(D.mapa)}<p class="nota">Mapa de la República Mexicana con la división actual de sus estados. Pasa el cursor sobre un punto para ver su nombre.</p></div>
+        <div class="mapa-caja"><div>
+          <div class="mapa-envoltura" id="mapaEnv">${R.mapa(D.mapa)}${D.mapa.map(tarjetaPunto).join('')}</div>
+          <p class="nota">Mapa de la República Mexicana con la división actual de sus estados. Pasa el cursor sobre un número (o tócalo en el celular) para ver qué pasó ahí y quién participó.</p></div>
         <ol>${D.mapa.map(m => `<li><strong>${m.lugar}:</strong> ${m.que}</li>`).join('')}</ol></div></section>`
       + bloqueActividad('¿Quién es quién?', 'Relaciona cada descripción con el personaje correcto. Cada acierto te da una pista para tu 📓 Libreta.', 'act3')
       + cajaFuentes(3) + navSala(3);
+    activarMapa();
     montar('act3', c => preguntas(c, D.actQuien, {
       opciones: D.nombresPersonajes, pts: 10,
       alAcertar: (it, retro) => {
@@ -553,6 +556,83 @@
       },
       alCompletar: () => completarSala(3)
     }));
+  }
+
+  /* ---------- Mapa «¿Dónde ocurrió?»: tarjeta con síntesis y foto de cada punto ---------- */
+  // HTML de la tarjeta de un punto (queda oculta hasta que se pasa el cursor o se toca el número).
+  function tarjetaPunto(m, i) {
+    const f = fuentePorId(m.fuente);
+    const autorFuente = f ? f.ref.split('. (')[0] + ' (' + f.ref.split('. (')[1].split(')')[0] + ')' : '';
+    return `<div class="info-punto" data-info="${i}" hidden>
+      <button class="cerrar-info" type="button" aria-label="Cerrar">✕</button>
+      <figure class="info-foto">${R.retrato(m.quien)}</figure>
+      <div class="info-texto">
+        <p class="info-lugar"><span class="num">${i + 1}</span>${m.lugar} · ${m.anio}</p>
+        <p>${m.sintesis}</p>
+        <p class="info-quien">👤 <strong>${m.nombre}</strong>: ${m.rol}</p>
+        ${f ? `<p class="info-fuente">Fuente: <a href="${f.url}" target="_blank" rel="noopener">${autorFuente} ↗</a></p>` : ''}
+      </div>
+    </div>`;
+  }
+  let mapaCierreListo = false;
+  function activarMapa() {
+    const env = $('#mapaEnv');
+    if (!env) return;
+    let fijo = null, temporizador = null;
+    const ocultar = () => {
+      env.querySelectorAll('.info-punto').forEach(el => { el.hidden = true; });
+      env.querySelectorAll('.punto-mapa').forEach(el => el.classList.remove('activo'));
+    };
+    const mostrar = (i) => {
+      clearTimeout(temporizador);
+      ocultar();
+      const info = env.querySelector(`[data-info="${i}"]`);
+      const punto = env.querySelector(`[data-punto="${i}"]`);
+      info.hidden = false;
+      punto.classList.add('activo');
+      // Colocar la tarjeta junto al número:
+      // - pantalla ancha: a un lado del punto (donde haya más espacio), a su misma altura;
+      // - pantalla angosta (celular): debajo del punto, a todo lo ancho.
+      const rp = punto.getBoundingClientRect(), re = env.getBoundingClientRect();
+      const w = info.offsetWidth, h = info.offsetHeight;
+      const cx = rp.left + rp.width / 2 - re.left, cy = rp.top + rp.height / 2 - re.top;
+      if (re.width >= w * 1.8) {
+        const derecha = cx < re.width / 2;
+        const x = derecha ? cx + rp.width / 2 + 12 : cx - rp.width / 2 - 12 - w;
+        info.style.left = Math.max(6, Math.min(x, re.width - w - 6)) + 'px';
+        info.style.top = Math.max(6, Math.min(cy - h / 2, re.height - h - 6)) + 'px';
+      } else {
+        info.style.left = Math.max(6, Math.min(cx - w / 2, re.width - w - 6)) + 'px';
+        info.style.top = (rp.bottom - re.top + 8) + 'px';
+      }
+    };
+    const ocultarLuego = () => { if (fijo === null) temporizador = setTimeout(ocultar, 250); };
+
+    env.querySelectorAll('.punto-mapa').forEach(p => {
+      const i = +p.dataset.punto;
+      p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && fijo === null) mostrar(i); });
+      p.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ocultarLuego(); });
+      p.addEventListener('click', () => { fijo = (fijo === i ? null : i); fijo === null ? ocultar() : mostrar(i); });
+      p.addEventListener('focus', () => mostrar(i));
+      p.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fijo = i; mostrar(i); }
+        if (e.key === 'Escape') { fijo = null; ocultar(); }
+      });
+    });
+    env.querySelectorAll('.info-punto').forEach(info => {
+      info.addEventListener('pointerenter', () => clearTimeout(temporizador));
+      info.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ocultarLuego(); });
+      info.querySelector('.cerrar-info').addEventListener('click', () => { fijo = null; ocultar(); });
+    });
+    env._cerrar = () => { fijo = null; ocultar(); };
+    // Tocar o hacer clic fuera del mapa cierra la tarjeta (se registra una sola vez).
+    if (!mapaCierreListo) {
+      mapaCierreListo = true;
+      document.addEventListener('click', e => {
+        const m = $('#mapaEnv');
+        if (m && m._cerrar && !e.target.closest('#mapaEnv')) m._cerrar();
+      });
+    }
   }
 
   /* ---------- SALA 4: Documentos ---------- */

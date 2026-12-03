@@ -21,7 +21,8 @@ window.RETRATOS = (function () {
     madero: ['Francisco I. Madero', 'Francisco I Madero', 'Francisco Madero', 'Francisco_I_Madero'],
     zapata: ['Emiliano Zapata', 'Emiliano_Zapata'],
     villa: ['Francisco Villa', 'Pancho Villa', 'Francisco_Villa'],
-    carranza: ['Venustiano Carranza', 'Venustiano_Carranza']
+    carranza: ['Venustiano Carranza', 'Venustiano_Carranza'],
+    calles: ['Plutarco Elías Calles']
   };
   const EXT = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
   const encontradas = {}; // id -> ruta encontrada, o null si no hay foto
@@ -121,6 +122,12 @@ window.RETRATOS = (function () {
       pelo: `<path d="M62 100 q-2 -40 38 -44 q40 4 38 44 q-8 -24 -38 -26 q-30 2 -38 26Z" fill="#d9d0bf"/>`, cejas: '#d8cfbd',
       cara: `<path d="M62 112 q4 40 38 92 q34 -52 38 -92 q-6 22 -18 22 q-10 -8 -20 -6 q-10 -2 -20 6 q-12 0 -18 -22Z" fill="${C.canas}"/>`,
       encima: `<circle cx="85" cy="105" r="11" fill="none" stroke="#2b1d14" stroke-width="2.5"/><circle cx="115" cy="105" r="11" fill="none" stroke="#2b1d14" stroke-width="2.5"/><path d="M96 104 h8 M74 104 l-14 -2 M126 104 l14 -2" stroke="#2b1d14" stroke-width="2.5"/>`
+    }),
+    // Plutarco Elías Calles (mapa, punto de Agua Prieta): dibujo provisional hasta que haya tarjeta con foto.
+    calles: (alt) => base(alt, {
+      pecho: saco() + `<path d="M90 182 h20 l-4 10 h-12Z" fill="#7a1f1a"/>`,
+      pelo: `<path d="M62 98 q0 -40 38 -44 q38 4 38 44 q-6 -22 -38 -24 q-32 2 -38 24Z" fill="${C.pelo}"/>`,
+      cara: `<path d="M80 127 q20 -9 40 0 q-6 7 -20 5 q-14 2 -20 -5Z" fill="${C.pelo}"/>`
     })
   };
   function dibujar(id, alt) { return DIBUJOS[id] ? DIBUJOS[id](alt || '') : ''; }
@@ -264,11 +271,12 @@ window.RETRATOS = (function () {
   // Mapa con tu ilustración de fondo y los puntos numerados encima
   function mapa(marcadores) {
     const W = 1604, H = 981;
-    const marcas = marcadores.map((m, i) => `<g class="punto-mapa"><title>${i + 1}. ${m.lugar}: ${m.que}</title>
+    // Cada punto se puede enfocar con el teclado (Tab) y tocar en el celular: app.js muestra su tarjeta.
+    const marcas = marcadores.map((m, i) => `<g class="punto-mapa" data-punto="${i}" tabindex="0" role="button" aria-label="${i + 1}. ${m.lugar}: ${m.que}. Ver qué pasó aquí">
       <circle cx="${m.x}" cy="${m.y + 4}" r="22" fill="rgba(0,0,0,.25)"/>
       <circle cx="${m.x}" cy="${m.y}" r="22" fill="#c8312a" stroke="#fff" stroke-width="5"/>
       <text x="${m.x}" y="${m.y + 9}" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Fredoka,Lexend,sans-serif">${i + 1}</text></g>`).join('');
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de México con ${marcadores.length} lugares numerados; la lista de lugares está junto al mapa" xmlns="http://www.w3.org/2000/svg">
+    return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa de México con ${marcadores.length} lugares numerados" xmlns="http://www.w3.org/2000/svg">
       <image href="imagenes/mapa-mexico.webp" x="0" y="0" width="${W}" height="${H}"/>
       ${marcas}
     </svg>`;

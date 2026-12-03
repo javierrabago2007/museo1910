@@ -7,7 +7,7 @@
    - Imágenes y tipografías: usa la copia guardada (cargan más rápido).
    Si agregas archivos nuevos, súmalos a la lista ARCHIVOS y cambia VERSION.
    ===================================================================== */
-const VERSION = 'museo1910-v3';
+const VERSION = 'museo1910-v4';
 // Solo se tocan copias cuyo nombre empiece con "museo" (en github.io el dominio
 // lo comparten otras páginas, y sus copias no se deben borrar).
 const ES_DEL_MUSEO = (k) => k.startsWith('museo');
