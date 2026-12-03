@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museo Histórico Interactivo: La Revolución Mexicana</title>
+  <meta name="description" content="Recorrido interactivo para quinto grado de primaria sobre la Revolución Mexicana (1910-1920).">
+  <!-- Tipografías: Fredoka para títulos y Lexend para texto y botones.
+       Sin internet se usa una letra parecida de la computadora. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#a8221f">
+  <link rel="icon" href="imagenes/logo-museo.png">
+</head>
+<body>
+  <a class="saltar" href="#contenido" onclick="document.getElementById('contenido').focus(); return false;">Saltar al contenido</a>
+
+  <!-- Barra superior: siempre visible -->
+  <header class="barra">
+    <a href="#inicio" class="marca" aria-label="Ir a la Sala 1, inicio del museo">
+      <img class="logo" src="imagenes/logo-museo.png" alt="" width="360" height="205">
+      <span class="marca-texto">Museo Histórico Interactivo<small>La Revolución Mexicana</small></span>
+    </a>
+    <nav class="barra-botones" aria-label="Navegación principal">
+      <a class="bbtn c-inicio" href="#inicio">🏠 <span>Inicio</span></a>
+      <button class="bbtn c-salas" type="button" id="btnSalas">🏛️ <span>Salas</span></button>
+      <button class="bbtn c-libreta" type="button" id="btnLibreta">📘 <span>Libreta</span></button>
+      <button class="bbtn c-ayuda" type="button" id="btnAyuda">❓ <span>Ayuda</span></button>
+      <a class="bbtn c-resultados" href="#resultados">🏅 <span>Resultados</span></a>
+    </nav>
+    <div class="marcador" aria-live="polite">
+      <div>⭐ <strong id="puntos">0</strong> puntos · <span id="avanceTxt">0 de 7 salas</span></div>
+      <div class="avance" role="progressbar" aria-label="Salas completadas" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="avance"><div id="avanceBarra"></div></div>
+    </div>
+  </header>
+
+  <!-- Aquí app.js dibuja cada sala -->
+  <main id="contenido" tabindex="-1"></main>
+
+  <footer class="pie">
+    <p>Museo Histórico Interactivo: La Revolución Mexicana · Recurso educativo para 5.º grado de primaria · Campo formativo: Ética, Naturaleza y Sociedades.</p>
+    <p>Las ilustraciones son dibujos, no fotografías. Los fragmentos de documentos son versiones adaptadas para niñas y niños.</p>
+  </footer>
+
+  <!-- Ventanas emergentes -->
+  <dialog id="dlgAyuda" aria-labelledby="tAyuda"><div class="dlg"><h2 id="tAyuda">❓ ¿Cómo funciona el museo?</h2><div id="ayudaCuerpo"></div><button class="btn" type="button" data-cerrar>Entendido</button></div></dialog>
+  <dialog id="dlgSalas" aria-labelledby="tSalas"><div class="dlg"><h2 id="tSalas">🗺️ Salas del museo</h2><div id="salasCuerpo"></div><button class="btn sec" type="button" data-cerrar>Cerrar</button></div></dialog>
+  <dialog id="dlgLibreta" aria-labelledby="tLibreta"><div class="dlg"><h2 id="tLibreta">📓 Libreta del detective</h2><div id="libretaCuerpo"></div><button class="btn sec" type="button" data-cerrar>Cerrar</button></div></dialog>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="datos.js"></script>
+  <script src="retratos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Museo Histórico Interactivo: La Revolución Mexicana",
+  "short_name": "Museo 1910",
+  "description": "Recorrido interactivo para 5.º grado sobre la Revolución Mexicana (1910-1920).",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff6de",
+  "theme_color": "#a8221f",
+  "icons": [
+    { "src": "imagenes/logo-museo.png", "sizes": "360x205", "type": "image/png" }
+  ]
+}

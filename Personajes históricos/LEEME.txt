@@ -1,0 +1,23 @@
+FOTOS REALES DE LOS PERSONAJES
+==============================
+
+Pon en ESTA carpeta una foto de cada personaje con EXACTAMENTE estos nombres
+(sirve .jpg, .jpeg, .png o .webp):
+
+  Porfirio Díaz.jpg
+  Francisco I. Madero.jpg
+  Emiliano Zapata.jpg
+  Francisco Villa.jpg
+  Venustiano Carranza.jpg
+
+También funcionan sin acento ("Porfirio Diaz.jpg"), "Francisco Madero.jpg",
+"Pancho Villa.jpg" y los nombres con guion bajo ("Porfirio_Diaz.jpg",
+"Francisco_I_Madero.png", etc.).
+
+Si falta alguna foto, el museo muestra un dibujo en su lugar; no se rompe nada.
+
+Consejos:
+- Usa fotos verticales (más altas que anchas), de preferencia de la cara y los hombros.
+- Que pesen menos de 500 KB cada una para que la página cargue rápido.
+- Las fotografías de esa época suelen ser de dominio público; Wikimedia Commons
+  (commons.wikimedia.org) indica la licencia de cada imagen.
