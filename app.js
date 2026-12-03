@@ -139,6 +139,8 @@
       <tbody>${D.tablaPuntos.map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</tbody></table>
       <h3 style="margin-top:1rem">¿Dónde se guarda mi avance?</h3>
       <p>Solo en este navegador y en esta computadora. No se envía a internet. Si cambias de computadora, de navegador o borras el historial, el avance se pierde. En una computadora compartida, usa «Empezar de nuevo» en Resultados al terminar.</p>
+      <h3 style="margin-top:1rem">📚 Fuentes consultadas</h3>
+      <p>Los datos del museo se revisaron en ${D.fuentes.length} fuentes de instituciones mexicanas (SEP, SCJN, CNDH, INAH, AGN, Banco de México y UNAM). <a href="#fuentes">Ver la lista completa para citar</a>.</p>
       <h3 style="margin-top:1rem">📷 Créditos de las fotografías</h3>
       <ul>${D.creditos.map(c => `<li><strong>${c.quien}:</strong> ${esc(c.autor)}. ${esc(c.fuente)}. Licencia: ${c.licencia}. <a href="${c.url}" target="_blank" rel="noopener">Ver en Wikimedia Commons</a></li>`).join('')}</ul>
       <p class="nota">Las fotografías se presentan dentro de tarjetas con marco y nombre, elaboradas para el museo. Mateo y Lupita son ilustraciones propias del museo.</p>`;
@@ -387,6 +389,36 @@
       ${nino ? '' : '<p class="nota">Diálogo imaginado con fines educativos, basado en hechos históricos.</p>'}
       ${botonAudio(nombre + ' dice: ' + texto)}</div></div>`;
   }
+  /* ---------- Fuentes consultadas ---------- */
+  const fuentePorId = (id) => D.fuentes.find(f => f.id === id);
+  function htmlFuente(f) {
+    return `<li id="fuente-${f.id}"><span class="ref">${f.ref}</span> <a href="${f.url}" target="_blank" rel="noopener">${f.url.replace(/^https?:\/\//, '').split('/')[0]} ↗</a>
+      <span class="respalda">Respalda: ${f.respalda}</span></li>`;
+  }
+  // Caja plegable al final de cada sala con las fuentes que la respaldan.
+  function cajaFuentes(n) {
+    const lista = (D.fuentesSala[n] || []).map(fuentePorId).filter(Boolean);
+    const txt = n === 7 ? 'Esta sala repasa todo el museo: sus datos vienen de las fuentes de las salas anteriores.' : '';
+    return `<details class="tarjeta fuentes">
+      <summary>📚 Fuentes consultadas para esta sala${lista.length ? ` (${lista.length})` : ''}</summary>
+      ${txt ? `<p>${txt}</p>` : ''}
+      ${lista.length ? `<ul class="lista-fuentes">${lista.map(htmlFuente).join('')}</ul>` : ''}
+      <p class="nota">Los textos del museo son una adaptación para niñas y niños, redactada con base en estas fuentes. <a href="#fuentes">Ver todas las fuentes del museo</a>.</p>
+    </details>`;
+  }
+  function vistaFuentes() {
+    main.innerHTML = `<section class="tarjeta aparecer">
+      <span class="placa">Bibliografía del museo</span>
+      <h1>📚 Fuentes consultadas</h1>
+      <p>Los datos del museo (fechas, lugares, personajes y documentos) se revisaron en estas fuentes de instituciones mexicanas: la Secretaría de Educación Pública (SEP), la Suprema Corte de Justicia de la Nación (SCJN), la Comisión Nacional de los Derechos Humanos (CNDH), el Instituto Nacional de Antropología e Historia (INAH), el Archivo General de la Nación (AGN), el Banco de México y la UNAM. Están escritas en formato APA (7.ª edición), para que puedas citarlas en tus tareas.</p>
+      <p class="nota">Los diálogos de los personajes son imaginados con fines educativos, y los fragmentos de documentos están adaptados (no son el texto original). Enlaces revisados el 3 de diciembre de 2026.</p>
+      <ol class="lista-fuentes">${D.fuentes.map(htmlFuente).join('')}</ol>
+      <h2>📷 Fotografías</h2>
+      <ul class="lista-fuentes">${D.creditos.map(c => `<li><span class="ref"><strong>${c.quien}:</strong> ${esc(c.autor)}. ${esc(c.fuente)}. Licencia: ${c.licencia}.</span> <a href="${c.url}" target="_blank" rel="noopener">commons.wikimedia.org ↗</a></li>`).join('')}</ul>
+    </section>
+    <nav class="nav-sala" aria-label="Navegación"><a class="btn sec" href="#inicio">🏛️ Inicio</a><a class="btn" href="#sala-2">Ir a la Sala 2 →</a></nav>`;
+  }
+
   function navSala(n) {
     const prev = n > 1 ? `<a class="btn sec" href="#${n === 2 ? 'inicio' : 'sala-' + (n - 1)}">← Regresar a la Sala ${n - 1}</a>` : '<span></span>';
     const sig = n < 7
@@ -447,7 +479,7 @@
         <p>Has completado <strong>${n} de 7</strong> salas. Puedes entrar a cualquier sala, pero te recomendamos seguir el orden.</p>
         <div class="salas-grid">${D.salas.map(tarjetaSala).join('')}</div>
       </section>
-      ${navSala(1)}`;
+      ${cajaFuentes(1)}${navSala(1)}`;
 
     $('#btnComenzar').addEventListener('click', () => {
       if (estado.salas[1]) { location.hash = 'sala-2'; return; }
@@ -484,7 +516,7 @@
       </div>`
       + guia('madero', D.personajes.madero.dialogo)
       + bloqueActividad('Detectives de las causas', 'Lee cada situación del Porfiriato y decide si es una causa política, económica o social. Algunas situaciones pueden ser de dos tipos: ¡lee la explicación!', 'act2')
-      + navSala(2);
+      + cajaFuentes(2) + navSala(2);
     montar('act2', c => preguntas(c, D.actCausas, { opciones: D.tiposCausa, pts: 10, alCompletar: () => completarSala(2) }));
   }
 
@@ -509,7 +541,7 @@
         <div class="mapa-caja"><div>${R.mapa(D.mapa)}<p class="nota">Mapa de la República Mexicana con la división actual de sus estados. Pasa el cursor sobre un punto para ver su nombre.</p></div>
         <ol>${D.mapa.map(m => `<li><strong>${m.lugar}:</strong> ${m.que}</li>`).join('')}</ol></div></section>`
       + bloqueActividad('¿Quién es quién?', 'Relaciona cada descripción con el personaje correcto. Cada acierto te da una pista para tu 📓 Libreta.', 'act3')
-      + navSala(3);
+      + cajaFuentes(3) + navSala(3);
     montar('act3', c => preguntas(c, D.actQuien, {
       opciones: D.nombresPersonajes, pts: 10,
       alAcertar: (it, retro) => {
@@ -542,7 +574,7 @@
       + guia('zapata', D.personajes.zapata.dialogo)
       + bloqueActividad('Exploradores del pasado', 'Observa los fragmentos de los documentos y responde las preguntas.', 'act4a')
       + bloqueActividad('Relaciona el documento', 'Lee el autor o el propósito y elige a qué documento corresponde.', 'act4b')
-      + navSala(4);
+      + cajaFuentes(4) + navSala(4);
     montar('act4a', c => preguntas(c, D.actDocs, { pts: 10, alCompletar: una }));
     montar('act4b', c => preguntas(c, D.actRelacionaDocs, { opciones: D.nombresDocumentos, pts: 10, alCompletar: una }));
   }
@@ -559,7 +591,7 @@
       + guia('mateo', 'Fíjate bien: en 1910 y en 1911 pasaron dos cosas cada año. Abre «Ver más» para saber en qué mes ocurrió cada una. ¡Eso te ayudará a ordenarlas!')
       + `<section class="tarjeta"><h2>🚂 Línea del tiempo (1876 – 1920)</h2><ol class="linea">${linea}</ol></section>`
       + bloqueActividad('Ordena la historia', 'Las tarjetas están desordenadas. Colócalas del acontecimiento más antiguo (arriba) al más reciente (abajo). Usa las flechas ▲▼, o toca una tarjeta y después otra para intercambiarlas. Luego presiona «Comprobar orden».', 'act5')
-      + navSala(5);
+      + cajaFuentes(5) + navSala(5);
     montar('act5', c => ordenar(c, D.ordenSala5, 's5', () => completarSala(5)));
   }
 
@@ -572,7 +604,7 @@
       <section class="tarjeta aparecer"><h2>🔁 Cambios y continuidades</h2><p>${D.continuidades}</p></section>`
       + bloqueActividad('Antes y después', 'Decide si cada situación corresponde a México antes de la Revolución o después de los cambios revolucionarios. Al acertar, la tarjeta pasa a su columna.', 'act6')
       + `<section class="tarjeta"><h2>💭 Para reflexionar</h2><p>Escribe tus respuestas. Se guardan solas en esta computadora y aparecerán en tus resultados.</p>${reflexiones(D.reflexConsecuencias)}</section>`
-      + navSala(6);
+      + cajaFuentes(6) + navSala(6);
     montar('act6', c => antesDespues(c, D.actAntesDespues, () => completarSala(6)));
   }
 
@@ -592,7 +624,7 @@
       + misiones
       + `<section class="tarjeta"><h2>💭 Evaluación final: preguntas de reflexión</h2><p>Responde con tus propias palabras. No hay una sola respuesta correcta: explica tus ideas.</p>${reflexiones(D.reflexFinal)}
          <div class="fila-botones"><a class="btn oro" href="#resultados">🏅 Ver mis resultados</a></div></section>`
-      + navSala(7);
+      + cajaFuentes(7) + navSala(7);
 
     const alTerminar = (id) => () => {
       if (completarMision(id)) {
@@ -667,6 +699,7 @@
     const vistas = { 1: vistaInicio, 2: vistaSala2, 3: vistaSala3, 4: vistaSala4, 5: vistaSala5, 6: vistaSala6, 7: vistaSala7 };
     if (m) vistas[m[1]]();
     else if (ruta === 'resultados') vistaResultados();
+    else if (ruta === 'fuentes') vistaFuentes();
     else vistaInicio();
     R.cargarFotos(main);
     window.scrollTo(0, 0);

@@ -282,6 +282,16 @@ main { max-width: 1160px; margin: 0 auto; padding: 1.4rem 1rem 2rem; outline: no
 details summary { cursor: pointer; color: var(--azul-osc); font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 details p { margin-top: .4rem; }
 
+/* Fuentes consultadas (caja al final de cada sala y página #fuentes) */
+.fuentes { margin: 1.4rem 0; }
+.fuentes summary { font-family: var(--f-titulo); font-size: 1.05rem; }
+.lista-fuentes { margin: .8rem 0 .4rem; padding-left: 1.3rem; display: grid; gap: .8rem; }
+.lista-fuentes li { line-height: 1.5; overflow-wrap: anywhere; }
+.lista-fuentes .ref { display: block; }
+.lista-fuentes a { font-weight: 600; color: var(--azul-osc); }
+.lista-fuentes .respalda { display: block; font-size: .85rem; color: #6b5b4a; margin-top: .15rem; }
+@media print { .fuentes { display: none; } }
+
 /* ---------- Actividades ---------- */
 .actividad { border-color: #f0c35a; background: #fffdf5; }
 .actividad-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; }
