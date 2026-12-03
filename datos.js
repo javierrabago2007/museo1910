@@ -323,8 +323,9 @@ window.MUSEO = {
     { quien: 'Emiliano Zapata', autor: 'Autor desconocido', fuente: 'Obra derivada de «116.- MIX-3.2.56.0001 - Emiliano Zapata.tif»', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Emiliano_Zapata.jpg' },
     { quien: 'Francisco Villa', autor: 'Autor desconocido', fuente: 'The World\'s Work (1914)', licencia: 'Dominio público', url: 'https://commons.wikimedia.org/wiki/File:Portrait_of_%22Pancho%22_Villa.jpg' },
     { quien: 'Venustiano Carranza', autor: 'Harris & Ewing', fuente: 'The World\'s Work (1915)', licencia: 'Dominio público', url: 'https://commons.wikimedia.org/wiki/File:Portrait_of_Venustiano_Carranza.jpg' },
-    // PENDIENTE: anotar de dónde salió esta foto (autor, archivo y licencia).
-    { quien: 'Plutarco Elías Calles', autor: 'Autor desconocido', fuente: 'Retrato de época (fuente por confirmar)', licencia: 'Por confirmar', url: '' }
+    // Foto tomada de Alternopedia (wiki de Fandom), que NO es el origen de la foto.
+    // Si se encuentra el archivo original (autor y licencia), cambiar estos datos.
+    { quien: 'Plutarco Elías Calles', autor: 'Autor desconocido (retrato de época)', fuente: 'Imagen consultada en Alternopedia (Fandom); origen original sin confirmar', licencia: 'Sin confirmar; uso educativo sin fines de lucro', url: 'https://alternopedia.fandom.com/es/wiki/Plutarco_El%C3%ADas_Calles' }
   ],
 
   /* ---------- Fuentes consultadas (formato APA 7) ----------

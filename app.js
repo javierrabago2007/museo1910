@@ -142,7 +142,7 @@
       <h3 style="margin-top:1rem">📚 Fuentes consultadas</h3>
       <p>Los datos del museo se revisaron en ${D.fuentes.length} fuentes de instituciones mexicanas (SEP, SCJN, CNDH, INAH, AGN, Banco de México y UNAM). <a href="#fuentes">Ver la lista completa para citar</a>.</p>
       <h3 style="margin-top:1rem">📷 Créditos de las fotografías</h3>
-      <ul>${D.creditos.map(c => `<li><strong>${c.quien}:</strong> ${esc(c.autor)}. ${esc(c.fuente)}. Licencia: ${c.licencia}.${c.url ? ` <a href="${c.url}" target="_blank" rel="noopener">Ver en Wikimedia Commons</a>` : ''}</li>`).join('')}</ul>
+      <ul>${D.creditos.map(c => `<li><strong>${c.quien}:</strong> ${esc(c.autor)}. ${esc(c.fuente)}. Licencia: ${c.licencia}.${c.url ? ` <a href="${c.url}" target="_blank" rel="noopener">Ver en ${new URL(c.url).hostname}</a>` : ''}</li>`).join('')}</ul>
       <p class="nota">Las fotografías se presentan dentro de tarjetas con marco y nombre, elaboradas para el museo. Mateo y Lupita son ilustraciones propias del museo.</p>`;
   }
   function llenarSalas() {
@@ -414,7 +414,7 @@
       <p class="nota">Los diálogos de los personajes son imaginados con fines educativos, y los fragmentos de documentos están adaptados (no son el texto original). Enlaces revisados el 3 de diciembre de 2026.</p>
       <ol class="lista-fuentes">${D.fuentes.map(htmlFuente).join('')}</ol>
       <h2>📷 Fotografías</h2>
-      <ul class="lista-fuentes">${D.creditos.map(c => `<li><span class="ref"><strong>${c.quien}:</strong> ${esc(c.autor)}. ${esc(c.fuente)}. Licencia: ${c.licencia}.</span>${c.url ? ` <a href="${c.url}" target="_blank" rel="noopener">commons.wikimedia.org ↗</a>` : ''}</li>`).join('')}</ul>
+      <ul class="lista-fuentes">${D.creditos.map(c => `<li><span class="ref"><strong>${c.quien}:</strong> ${esc(c.autor)}. ${esc(c.fuente)}. Licencia: ${c.licencia}.</span>${c.url ? ` <a href="${c.url}" target="_blank" rel="noopener">${new URL(c.url).hostname} ↗</a>` : ''}</li>`).join('')}</ul>
     </section>
     <nav class="nav-sala" aria-label="Navegación"><a class="btn sec" href="#inicio">🏛️ Inicio</a><a class="btn" href="#sala-2">Ir a la Sala 2 →</a></nav>`;
   }
