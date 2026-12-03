@@ -7,7 +7,10 @@
    - Imágenes y tipografías: usa la copia guardada (cargan más rápido).
    Si agregas archivos nuevos, súmalos a la lista ARCHIVOS y cambia VERSION.
    ===================================================================== */
-const VERSION = 'museo-v1';
+const VERSION = 'museo1910-v2';
+// Solo se tocan copias cuyo nombre empiece con "museo" (en github.io el dominio
+// lo comparten otras páginas, y sus copias no se deben borrar).
+const ES_DEL_MUSEO = (k) => k.startsWith('museo');
 const ARCHIVOS = [
   './', 'index.html', 'styles.css', 'app.js', 'datos.js', 'retratos.js', 'manifest.webmanifest',
   'imagenes/logo-museo.png', 'imagenes/mateo.png', 'imagenes/lupita.png', 'imagenes/mapa-mexico.webp',
@@ -21,7 +24,7 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ES_DEL_MUSEO(k) && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function conTiempo(promesa, ms) {
@@ -38,7 +41,7 @@ self.addEventListener('fetch', (e) => {
   const esImagen = req.destination === 'image' || req.destination === 'font' || esFuente;
   if (esImagen) {
     // Primero la copia guardada; si no existe, se descarga y se guarda.
-    e.respondWith(caches.match(req, { ignoreSearch: !esFuente }).then(r => r || fetch(req).then(res => {
+    e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: !esFuente })).then(r => r || fetch(req).then(res => {
       if (res.ok || res.type === 'opaque') { const copia = res.clone(); caches.open(VERSION).then(c => c.put(req, copia)); }
       return res;
     })));
@@ -48,5 +51,5 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(conTiempo(fetch(req), 4000).then(res => {
     if (res.ok) { const copia = res.clone(); caches.open(VERSION).then(c => c.put(req, copia)); }
     return res;
-  }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
+  }).catch(() => caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true }).then(r => r || c.match('index.html')))));
 });
